@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AllyIndex - Home</title>
+    <link rel="canonical" href="https://allyindex.socialfabricsoftware.com/" />
     <meta
       name="description"
       content="A comprehensive guide to the LGBT+ community and it's history."
@@ -37,7 +38,6 @@
       integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
     <script
       src="https://kit.fontawesome.com/4c5b290b58.js"
       crossorigin="anonymous"
@@ -49,10 +49,10 @@
       crossorigin="anonymous"
       defer
     ></script>
-    <script src="assets/js/app.js" type="module"></script>
+    <script src="assets/js/hero.js" defer></script>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-light background-blue fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-light background-blue sticky-top">
       <div class="container">
         <a class="navbar-brand" href="index.html">AllyIndex</a>
         <button
@@ -90,61 +90,58 @@
       </div>
     </nav>
     <main>
-      <!--
-        3d Carousel
-        If you change the number of ".item"'s, you need to update the --quantity variable in the CSS file for the `carousel-3d .slider` class
-        Each item has an inline style for its position, which is calculated by the CSS file, this is to avoid the need for JavaScript to calculate the position of each item
-      -->
-      <section class="carousel-container">
-        <div class="carousel-3d">
-          <div class="slider">
-            <div class="item" style="--position: 1">
-              <img src="assets/img/carousel-1.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 2">
-              <img src="assets/img/carousel-2.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 3">
-              <img src="assets/img/carousel-3.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 4">
-              <img src="assets/img/carousel-4.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 5">
-              <img src="assets/img/carousel-5.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 6">
-              <img src="assets/img/carousel-6.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 7">
-              <img src="assets/img/carousel-7.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 8">
-              <img src="assets/img/carousel-8.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 9">
-              <img src="assets/img/carousel-9.webp" alt="placeholder-img" />
-            </div>
-            <div class="item" style="--position: 10">
-              <img src="assets/img/carousel-10.webp" alt="placeholder-img" />
-            </div>
-          </div>
-        </div>
-        <div class="carousel-content col-lg-3">
-          <h1 class="text-center">Welcome to AllyIndex</h1>
+      <section class="carousel-container" aria-labelledby="welcome-heading">
+        <div class="carousel-content">
+          <h1 id="welcome-heading" class="text-center">Welcome to AllyIndex</h1>
           <p class="text-center">
             Empower yourself with knowledge and support. Start your path to
             allyship here. Learn and test your understanding with our queer
             quiz.
           </p>
-          <p>
-            <a href="quiz.html" class="btn btn-dark w-100">Take the Quiz</a>
-          </p>
+          <a href="quiz.html" class="btn btn-dark w-100">Take the Quiz</a>
+        </div>
+        <div class="carousel-display">
+          <!-- Keep --quantity in sync with the number of photographs. -->
+          <div class="carousel-3d" aria-hidden="true">
+            <div class="slider">
+              <div class="item" style="--position: 1">
+                <img src="assets/img/carousel-1.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 2">
+                <img src="assets/img/carousel-2.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 3">
+                <img src="assets/img/carousel-3.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 4">
+                <img src="assets/img/carousel-4.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 5">
+                <img src="assets/img/carousel-5.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 6">
+                <img src="assets/img/carousel-6.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 7">
+                <img src="assets/img/carousel-7.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 8">
+                <img src="assets/img/carousel-8.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 9">
+                <img src="assets/img/carousel-9.webp" alt="" />
+              </div>
+              <div class="item" style="--position: 10">
+                <img src="assets/img/carousel-10.webp" alt="" />
+              </div>
+            </div>
+          </div>
+          <button type="button" class="motion-control" hidden>Pause animation</button>
         </div>
       </section>
       <!-- Video Background -->
       <div class="video-bg">
-        <video class="welcome-video" autoplay muted loop>
+        <video class="welcome-video" muted loop playsinline preload="metadata">
           <source src="assets/vid/loveislove.mp4" type="video/mp4" />
           Background video of LGBT+ stickers (Browser does not support video.)
         </video>

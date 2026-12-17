@@ -4,7 +4,7 @@ A team-built learning website about LGBTQIA+ identities, terminology and history
 
 **HTML · CSS · JavaScript**
 
-[Original team demo](https://declan444.github.io/24-7-hackathon-team9/) · [Getting started](#getting-started) · [Data model](#entity-relationship-diagram) · [Repository guide](#repository-guide) · [Checks](#checks-and-review) · [Credits](#credits-and-reuse)
+[AllyIndex](https://allyindex.socialfabricsoftware.com/) · [Getting started](#getting-started) · [Data model](#entity-relationship-diagram) · [Repository guide](#repository-guide) · [Checks](#checks-and-review) · [Credits](#credits-and-reuse)
 
 <img src="assets/documentation/img/site-preview.jpg" alt="AllyIndex website preview" width="880">
 
@@ -20,7 +20,7 @@ A team-built learning website about LGBTQIA+ identities, terminology and history
 2. Try the Quiz and read the result.
 3. Return to the learning resources and try another quiz attempt.
 
-> **Project notes:** This is Sam’s fork of the team project. The demo link below opens the original team deployment; it does not automatically publish changes from this fork.
+> This fork uses [allyindex.socialfabricsoftware.com](https://allyindex.socialfabricsoftware.com/). The [original team demo](https://declan444.github.io/24-7-hackathon-team9/) is maintained separately.
 
 ## Entity relationship diagram
 
