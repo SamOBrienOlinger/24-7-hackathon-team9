@@ -1,7 +1,8 @@
 # 24/7-hackathonteam-team9
 
-View the live website [here](https://declan444.github.io/24-7-hackathon-team9/).
-View the repo [here](https://github.com/Declan444/24-7-hackathon-team9).
+[AllyIndex](https://allyindex.socialfabricsoftware.com/) · [Sam’s repository](https://github.com/SamOBrienOlinger/24-7-hackathon-team9)
+
+The historical results below refer to the [original team demo](https://declan444.github.io/24-7-hackathon-team9/) and its [source repository](https://github.com/Declan444/24-7-hackathon-team9).
 
 
 ![image](https://github.com/user-attachments/assets/073b1221-62d8-45d6-94cf-87dfaa3775d9)
