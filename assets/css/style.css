@@ -514,7 +514,11 @@ section {
   }
 }
 
-#choices > li:hover {
+#choices[aria-disabled='true'] > li {
+  cursor: default;
+}
+
+#choices:not([aria-disabled='true']) > li:hover {
   background-color: #fff;
   border: 5px solid transparent;
   border-image: linear-gradient(

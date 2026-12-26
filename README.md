@@ -49,7 +49,13 @@ Open [localhost:8000](http://localhost:8000). Serve the repository over HTTP so 
 
 ## Checks and review
 
-No automated application test command is configured in this snapshot.
+Run the quiz answer-lock regression tests with Node.js 22 or later (no npm dependencies required):
+
+```bash
+node --test tests/quiz-answer-lock.test.cjs
+```
+
+These tests exercise the actual quiz script with a deterministic clock and a minimal simulated DOM. They cover rapid and repeated answers, scoring, progression, the final question, and replay. The Quiz regression tests workflow runs the same checks on pull requests and pushes to main. Browser-based accessibility, layout and contact-service testing remain separate manual checks.
 
 For a manual review, follow the main user journey, check keyboard navigation and narrow-screen layouts, and inspect the browser console for missing assets or failed requests.
 
