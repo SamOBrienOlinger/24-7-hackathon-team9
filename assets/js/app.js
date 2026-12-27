@@ -253,6 +253,7 @@ var correctAnswers = 0;
 var questionsAsked = [];
 var randomQuestion;
 var questionNumber = 0;
+var answerLocked = false;
 
 /**
  * Function to show the question and answers
@@ -286,6 +287,9 @@ function showQuestion() {
    * @param {Array} quizContent[randomQuestion].choices - The answers to the question
    */
   updateAnswers(quizContent[randomQuestion].choices);
+  // Only a newly rendered question can accept another answer.
+  answerLocked = false;
+  document.getElementById('choices').setAttribute('aria-disabled', 'false');
 }
 
 /**
@@ -293,6 +297,11 @@ function showQuestion() {
  * @param {*} selected - The answer that the user selected
  */
 function checkAnswer(selected) {
+  // Lock the entire question before scoring or scheduling the countdown.
+  if (answerLocked) return;
+  answerLocked = true;
+  document.getElementById('choices').setAttribute('aria-disabled', 'true');
+
   const feedbackText = document.getElementById('feedback-text');
   if (selected === jsonData[randomQuestion].answer) {
     feedbackText.textContent = 'Correct!';
@@ -321,9 +330,6 @@ function checkAnswer(selected) {
       showFinalScore(correctAnswers);
     }
   }, 2000);
-  // Add second delay after new question is loaded to avoid clicking
-  // the same answer twice and scoring twice.
-  setTimeout(() => {}, 500);
 }
 
 /**
@@ -350,6 +356,7 @@ function updateQuestion(quizContentQuestion, imgSrc) {
 function updateAnswers(quizContentAnswers) {
   const choices = document.getElementById('choices');
   choices.innerHTML = '';
+  const renderedQuestion = questionNumber;
   // Loop through the answers and add them to the page
   quizContentAnswers.forEach((choice, index) => {
     const li = document.createElement('li');
@@ -359,8 +366,9 @@ function updateAnswers(quizContentAnswers) {
     // Add an event listener to check the answer when the user clicks on an answer
     li.addEventListener(
       'click',
-      (e) => {
-        checkAnswer(e.target.getAttribute('data-choiceID'));
+      () => {
+        // Ignore events from a question that has already been replaced.
+        if (renderedQuestion === questionNumber) checkAnswer(choice.id);
       },
       { once: true }
     ); // {once: true} makes the event happen only once.
