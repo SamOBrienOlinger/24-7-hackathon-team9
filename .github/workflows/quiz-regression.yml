@@ -23,3 +23,19 @@ jobs:
           for script in assets/js/*.js; do node --check "$script" || exit 1; done
       - name: Run quiz regression tests
         run: node --test tests/quiz-answer-lock.test.cjs
+
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install browser test tooling
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Verify homepage and all five footers
+        run: node tests/home-layout.browser.cjs
