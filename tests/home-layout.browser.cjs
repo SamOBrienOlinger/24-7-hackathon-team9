@@ -57,6 +57,9 @@ const server = createServer((request, response) => {
           scrollWidth: document.documentElement.scrollWidth, sections };
       });
       console.log(`${width}x${height}: body ${geometry.scrollWidth}x${geometry.scrollHeight}`);
+      if (geometry.scrollHeight > height + 1 || geometry.scrollWidth > width + 1) {
+        console.log(JSON.stringify(geometry.sections));
+      }
       assert.ok(geometry.scrollHeight <= height + 1,
         `${width}x${height}: vertical overflow ${geometry.scrollHeight - height}px`);
       assert.ok(geometry.scrollWidth <= width + 1, `${width}x${height}: horizontal overflow`);

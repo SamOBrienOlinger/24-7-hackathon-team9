@@ -988,20 +988,65 @@ section {
 /* Short desktop windows: preserve legible type while scaling the decorative ring. */
 @media (min-width: 992px) and (max-height: 720px) {
   .home-page > main {
-    gap: 0.65rem clamp(1.25rem, 3vw, 2.5rem);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      'welcome learn'
+      'details details';
+    gap: 0.8rem clamp(0.75rem, 2vw, 1.5rem);
     padding-block: 0.65rem;
   }
 
+  .home-page .carousel-container {
+    grid-area: welcome;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
   .home-page .carousel-display {
-    --radius: min(21vw, 18.5vh, 145px);
+    --radius: min(15vw, 18.5vh, 145px);
   }
 
   .home-page .carousel-content {
-    padding: 0.9rem 1.1rem;
+    padding: 0.9rem;
+  }
+
+  .home-page .carousel-content h1 {
+    font-size: clamp(1.65rem, 2.8vw, 1.9rem);
+  }
+
+  .home-page .welcome-section {
+    grid-area: details;
+  }
+
+  .home-page .welcome-text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .home-page .welcome-text > .row {
+    gap: 0.85rem;
+  }
+
+  .home-page .welcome-text > .row + .row {
+    margin-top: 0;
   }
 
   .home-page .welcome-text h2 {
     font-size: 1.15rem;
     margin-bottom: 0.3rem;
+  }
+
+  .home-page .quiz-cta {
+    grid-area: learn;
+  }
+
+  .home-page .learn-card > .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .home-page .learn-card img {
+    max-height: clamp(65px, 12vh, 100px);
   }
 }
