@@ -8,6 +8,8 @@ A team-built learning website about LGBTQIA+ identities, terminology and history
 
 <img src="assets/documentation/img/site-preview.jpg" alt="AllyIndex website preview" width="880">
 
+<sub>Live homepage preview from <a href="https://allyindex.socialfabricsoftware.com/">allyindex.socialfabricsoftware.com</a>, reviewed 18 December 2026.</sub>
+
 ## What you can explore
 
 - Browse terminology and learning resources.
